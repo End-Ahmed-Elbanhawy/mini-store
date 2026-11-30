@@ -19,6 +19,11 @@ export const Product = sequelize.define(
         min: 0,
       },
     },
+    isActive: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
+    },
     stock: {
       type: DataTypes.INTEGER,
       allowNull: false,

@@ -21,7 +21,17 @@ export function adminOnly(req, res, next) {
   if (req.user.role !== UserRole.ADMIN) {
     throw new AppError("Admin only", 403);
   }
-  next()
+  next();
+}
+
+export async function optionalAuth(req, res, next) {
+  const [scheme, token] = (req.headers.authorization ?? "").split(" ");
+  if (scheme === "Bearer" && token && token !== "null") {
+    try {
+      req.user = await User.findByToken(token);
+    } catch {}
+  }
+  next();
 }
 
 export const isAdmin = (req) => req.user?.role === UserRole.ADMIN;
