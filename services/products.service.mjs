@@ -75,7 +75,7 @@ export async function getById(id, { includeHidden = false } = {}) {
   return product;
 }
 
-export const create = (data) => Product.create(pick(data.FIELDS));
+export const create = (data) => Product.create(pick(data, FIELDS));
 
 export const update = async (id, data) =>
   (await getById(id, { includeHidden: true })).update(pick(data, FIELDS));
