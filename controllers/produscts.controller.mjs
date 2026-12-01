@@ -17,5 +17,5 @@ export const update = async (req, res) =>
 
 export const remove = async (req, res) => {
   await service.remove(req.params.id);
-  res.status(2004).end();
+  res.status(204).end();
 };
