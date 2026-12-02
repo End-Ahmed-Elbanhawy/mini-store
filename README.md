@@ -18,7 +18,7 @@ A REST API for a small online store, built with Node.js and Express.
 Node.js, Express, MySQL, JWT
 
 ## Setup
-1. git clone <repo-url>
+1. git clone https://github.com/End-Ahmed-Elbanhawy/mini-store.git
 2. npm install
 3. Copy .env.example to .env and fill in the values
 4. npm run db:reset
