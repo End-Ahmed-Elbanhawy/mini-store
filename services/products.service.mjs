@@ -7,66 +7,16 @@ export const LOW_STOCK = 3;
 
 const FIELDS = ["name", "description", "price", "stock", "categoryId"];
 
-const SORT = Object.freeze({
-  newest: [
-    ["createdAt", "DESC"],
-    ["id", "DESC"],
-  ],
-  price_asc: [["price", "ASC"]],
-  price_desc: [["price", "DESC"]],
-});
-
 const withCategory = { model: Category, attributes: ["id", "name"] };
 
-export async function list(query, { admin = false } = {}) {
-  const {
-    search,
-    categoryId,
-    minPrice,
-    maxPrice,
-    inStock,
-    lowStock,
-    ids,
-    visibility,
-    sort,
-  } = query;
-
-  const where = {};
-
-  if (!admin || !visibility) where.isActive = true;
-  else if (visibility === "hidden") where.isActive = false;
-
-  if (search) {
-    const like = { [Op.like]: [`${search}`] };
-    where[Op.or] = [
-      { name: like },
-      { description: like },
-      { "$Category.name$": like },
-    ];
-  }
-  if (categoryId) where.categoryId = categoryId;
-  if (minPrice || maxPrice) {
-    where.price = {};
-    if (minPrice) where.price[Op.gte] = Number(minPrice);
-    if (maxPrice) where.price[Op.lte] = Number(maxPrice);
-  }
-  if (inStock === "true") where.stock = { [Op.gt]: 0 };
-  if (lowStock === "true") where.stock = { [Op.lte]: LOW_STOCK };
-  if (ids)
-    where.id = String(ids)
-      .split(",")
-      .map(Number)
-      .filter(Number.isInteger)
-      .slice(0, 50);
-
-  const result = await Product.findAndCountAll({
-    where,
+export const list = async () =>
+  await Product.findAndCountAll({
     include: withCategory,
-    order: SORT[sort] ?? SORT.newest,
+    order: [
+      ["createdAt", "DESC"],
+      ["id", "DESC"],
+    ],
   });
-
-  return result;
-}
 
 export async function getById(id, { includeHidden = false } = {}) {
   const product = await Product.findByPk(id, { include: withCategory });
