@@ -1,0 +1,406 @@
+{
+  "info": {
+    "_postman_id": "d1959f81-1ed1-438a-bc3b-693f74a6795f",
+    "name": "mini-store",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58260029"
+  },
+  "item": [
+    {
+      "name": "http://localhost:3000/api/v1/products",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{vault:json_web_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "// {\n//     \"name\": \"iPhone 15\",\n//     \"price\": 69999,\n//     \"categoryId\": 1\n// }\n\n    {\n        // \"name\": \"MacBook Pro 16\\\" M5 Max 36GB/1TB\",\n        // \"description\": \"M5 Max chip, 16.2-inch XDR display, 24-hour battery.\",\n        // \"price\": \"276100.00\",\n        // \"stock\": 12\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ]
+        },
+        "description": "Products endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/products/50",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "// {\n//     \"name\": \"iPhone 15\",\n//     \"price\": 69999,\n//     \"categoryId\": 1\n// }\n\n    {\n        // \"name\": \"MacBook Pro 16\\\" M5 Max 36GB/1TB\",\n        // \"description\": \"M5 Max chip, 16.2-inch XDR display, 24-hour battery.\",\n        // \"price\": \"276100.00\",\n        // \"stock\": 12\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/products/50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "50"
+          ]
+        },
+        "description": "Products endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/products",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{vault:json_web_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "// {\n//     \"name\": \"iPhone 15\",\n//     \"price\": 69999,\n//     \"categoryId\": 1\n// }\n\n{\n            \"id\": 20,\n            \"name\": \"MacBook Pro 16\\\" M4 Max 36GB/1TB\",\n            \"description\": \"M4 Max chip, 16.2-inch XDR display, 24-hour battery.\",\n            \"price\": \"189999.00\",\n            \"isActive\": true,\n            \"stock\": 10,\n            \"createdAt\": \"2026-11-30T16:27:51.000Z\",\n            \"updatedAt\": \"2026-11-30T16:27:51.000Z\",\n            \"categoryId\": 2,\n            \"Category\": {\n                \"id\": 2,\n                \"name\": \"Laptops\"\n            }\n        }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ]
+        },
+        "description": "Products endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/products",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{vault:json_web_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n            \"name\": \"MacBook Pro 16\\\" M5 Max 36GB/1TB\",\n            \"description\": \"M5 Max chip, 16.2-inch XDR display, 24-hour battery.\",\n            \"price\": \"189999.00\",\n            \"isActive\": true,\n            \"stock\": 15\n        }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/products/20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "20"
+          ]
+        },
+        "description": "Products endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/products",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{vault:json_web_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n            \"id\": 20,\n            \"name\": \"MacBook Pro 16\\\" M4 Max 36GB/1TB\",\n            \"description\": \"M4 Max chip, 16.2-inch XDR display, 24-hour battery.\",\n            \"price\": \"189999.00\",\n            \"isActive\": true,\n            \"stock\": 10,\n            \"createdAt\": \"2026-11-30T16:27:51.000Z\",\n            \"updatedAt\": \"2026-11-30T16:27:51.000Z\",\n            \"categoryId\": 2,\n            \"Category\": {\n                \"id\": 2,\n                \"name\": \"Laptops\"\n            }\n        }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/products/21",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "21"
+          ]
+        },
+        "description": "Products endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/auth/login",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_059m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"Ahmed\",\n    \"email\": \"ahmed@admin.com\",\n    \"password\": \"admin123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth"
+          ]
+        },
+        "description": "Login endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/auth/register",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_059m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"Ahmed\",\n    \"email\": \"ahmed@admin.com\",\n    \"password\": \"admin123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "Login endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/categories",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{vault:json_web_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "categories"
+          ]
+        },
+        "description": "Categories endpoint."
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/categories",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_059m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"Headwear\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "categories"
+          ]
+        },
+        "description": "Categories endpoint."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzk2MjE1NjM5LCJleHAiOjE3OTY4MjA0Mzl9.4-VAgE2pyze2NJxiHssvHlLTUR2cseBR38SBFqAJ-J4",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "json_web_token_19v6",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0pr9",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0pr9",
+      "value": ""
+    }
+  ]
+}
