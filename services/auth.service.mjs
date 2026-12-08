@@ -19,7 +19,7 @@ export async function login({ email, password }) {
     where: { email: String(email).trim().toLowerCase() },
   });
   if (!user || !(await bcrypt.compare(password, user.password))) {
-    throw new AppError("Invalid email or password", 4001);
+    throw new AppError("Invalid email or password", 401);
   }
 
   return withToken(user);
